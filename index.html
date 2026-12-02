@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23351c15%27/><text x=%2716%27 y=%2722%27 font-size=%2715%27 text-anchor=%27middle%27 fill=%27%23ffb500%27 font-family=%27Arial%27 font-weight=%27bold%27>₫</text></svg>">
+<title>Báo giá UPS nội bộ</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.sharebar{background:#fff5d6;color:#5a4300;font:13px/1.4 "Segoe UI",system-ui,Arial,sans-serif;padding:7px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sharebar button{font:inherit;border:1px solid #c9a227;background:#fff;color:#5a4300;border-radius:6px;padding:3px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">₫</span> Báo giá UPS <small>hàng xuất từ Việt Nam</small></div>
+  <nav id="tabs">
+    <button data-tab="calc" class="active">Tính giá</button>
+    <button data-tab="history">Lịch sử báo giá</button>
+    <button data-tab="pricelists">Bảng giá khách</button>
+    <button data-tab="versions">Giá gốc UPS</button>
+    <button data-tab="zones">Zone các nước</button>
+  </nav>
+</header>
+<main id="view"></main>
+<div id="toast" class="toast" hidden></div>
+<script src="api-shim.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
