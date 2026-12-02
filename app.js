@@ -1240,6 +1240,29 @@ function renderZones() {
   });
 }
 
+// ---------- Nút cập nhật link chia sẻ (chỉ có trên app chạy ở máy chính, không có trên link chia sẻ)
+if (!window.BGUPS_SHARED) {
+  const btn = document.createElement('button');
+  btn.className = 'publish-btn';
+  btn.textContent = '↑ Cập nhật link chia sẻ';
+  btn.title = 'Đẩy bảng giá, giá gốc, zone, FSC hiện tại lên link nhân viên dùng';
+  btn.addEventListener('click', async () => {
+    if (Object.values(S.dirty).some(Boolean)) return toast('Có thay đổi chưa lưu – bấm Lưu trước rồi cập nhật link', true);
+    if (!confirm('Đẩy dữ liệu hiện tại lên link chia sẻ cho nhân viên?\n(Link công khai: ai có link đều xem được giá gốc)')) return;
+    btn.disabled = true;
+    btn.textContent = 'Đang cập nhật…';
+    try {
+      const r = await api('POST', '/api/publish');
+      toast(r.ok ? r.message : r.error, !r.ok);
+    } catch (e) {
+      toast(e.message, true);
+    }
+    btn.disabled = false;
+    btn.textContent = '↑ Cập nhật link chia sẻ';
+  });
+  document.querySelector('.topbar').appendChild(btn);
+}
+
 // ---------- khởi động
 load().then(render).catch((e) => {
   view.innerHTML = `<div class="msg err">Không tải được dữ liệu: ${esc(e.message)}. Hãy chắc chắn cửa sổ "CHAY-APP" đang mở.</div>`;

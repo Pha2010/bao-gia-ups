@@ -1,6 +1,7 @@
 // Bản chia sẻ không có máy chủ: thay các lệnh /api/... bằng dữ liệu chụp sẵn (state.json)
 // + phần sửa đổi lưu trên trình duyệt của từng người (localStorage).
 (function () {
+  window.BGUPS_SHARED = true; // app.js ẩn các nút chỉ dùng ở máy chính
   const KEY = 'bgups:';
   const COL = { catalog: 'catalog', zones: 'zones', versions: 'versions', 'price-lists': 'priceLists' };
   let base = null;

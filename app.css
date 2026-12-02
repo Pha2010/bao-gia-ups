@@ -140,6 +140,8 @@ tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
 fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; }
 legend { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 4px; }
 #compare:empty { display: none; }
+.publish-btn { margin-left: auto; font: 600 13px inherit; font-family: inherit; background: var(--accent); color: var(--brand); border: 0; border-radius: 7px; padding: 8px 12px; cursor: pointer; }
+.publish-btn:disabled { opacity: .6; cursor: wait; }
 .fscbox { border: 1px solid var(--line); border-radius: 9px; padding: 12px; background: #faf8f5; }
 .tlrow > td { background: #faf8f5; }
 .tlbox { padding: 6px 4px; }
